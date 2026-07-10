@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Freshers Quest '26</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<section id="bootScreen" class="screen">
+
+    <h1>FRESHERS QUEST '26'</h1>
+
+    <p id="loadingText">
+        Initializing System...
+    </p>
+
+    <div class="loadingBar">
+
+        <div id="progress"></div>
+
+    </div>
+
+    <p id="percent">0%</p>
+
+</section>
+
+<section id="startScreen" class="screen hidden">
+
+    <h1>FRESHERS QUEST '26'</h1>
+
+    <p class="bigText">
+        PLAYER DETECTED
+    </p>
+
+    <button id="startBtn">
+        ▶ PRESS START
+    </button>
+
+</section>
+
+<section id="nameScreen" class="screen hidden">
+
+    <h1>ENTER YOUR NAME</h1>
+
+    <input
+        id="playerName"
+        type="text"
+        maxlength="20"
+        placeholder="Your Name">
+
+    <br><br>
+
+    <button id="nameContinueBtn">
+        START ADVENTURE
+    </button>
+
+</section>
+<section id="welcomeScreen" class="screen hidden">
+
+    <h1 id="welcomeTitle">
+        WELCOME PLAYER
+    </h1>
+
+    <p class="bigText">
+        Fatima Mata National College
+    </p>
+
+    <button id="continueBtn">
+        CONTINUE
+    </button>
+
+</section>
+
+<section id="dialogueScreen" class="screen hidden">
+
+    <div class="dialogBox">
+
+        <div class="speaker">
+            Senior AI
+        </div>
+
+        <p id="dialogueText"></p>
+
+        <button id="nextBtn">
+            NEXT ▶
+        </button>
+
+    </div>
+
+</section>
+<section id="campusScreen" class="screen hidden">
+
+    <div class="hud">
+
+        <div id="playerDisplay" class="playerName">
+            🎮 PLAYER: FRESHIE
+        </div>
+
+        <div id="levelText">
+            ⭐ LV 1
+        </div>
+
+        <div class="xpContainer">
+
+            <div class="xpLabel">
+                XP
+            </div>
+
+            <div class="xpBar">
+
+                <div id="xpFill"></div>
+
+            </div>
+
+            <div id="xpText">
+                100 / 500
+            </div>
+
+        </div>
+
+        <div class="badge">
+            🏅 Rookie Explorer
+        </div>
+
+    </div>
+
+    <h2>FATIMA MATA CAMPUS</h2>
+
+    <div class="campusMap">
+
+        <div class="mapPlace classroom">
+
+            <button class="place" data-place="classroom">
+
+                <span>
+                    🏫<br>
+                    Classroom
+                </span>
+
+                <small class="status"></small>
+
+            </button>
+
+        </div>
+
+        <div id="playerIcon" class="mapPlayer">
+            🧍
+        </div>
+
+        <div class="mapPlace library">
+
+            <button class="place" data-place="library">
+
+                <span>
+                    📚<br>
+                    Library
+                </span>
+
+                <small class="status"></small>
+
+            </button>
+
+        </div>
+
+        <div class="mapPlace auditorium">
+
+            <button class="place" data-place="auditorium">
+
+                <span>
+                    🎭<br>
+                    Auditorium
+                </span>
+
+                <small class="status"></small>
+
+            </button>
+
+        </div>
+
+        <div class="mapPlace canteen">
+
+            <button class="place" data-place="canteen">
+
+                <span>
+                    ☕<br>
+                    Canteen
+                </span>
+
+                <small class="status"></small>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <button id="chestBtn" class="place hidden">
+        📦<br>
+        SECRET CHEST
+    </button>
+
+    <p class="tip">
+        Tap any location to begin your adventure.
+    </p>
+
+</section>
+<section id="questScreen" class="screen hidden">
+
+    <div class="dialogBox">
+
+        <h2 id="questTitle"></h2>
+
+        <p id="questDescription"></p>
+
+        <h3 id="questReward"></h3>
+
+        <button id="completeBtn">
+            ✅ COMPLETE QUEST
+        </button>
+
+        <button id="backBtn">
+            ⬅ BACK
+        </button>
+
+    </div>
+
+</section>
+
+<div id="achievement" class="achievement hidden">
+
+    <div class="achievement-title">
+        🏆 ACHIEVEMENT UNLOCKED
+    </div>
+
+    <div id="achievementText">
+        Quest Complete
+    </div>
+
+</div>
+
+<section id="treasureScreen" class="screen hidden">
+
+    <div class="dialogBox">
+
+        <h2>🎁 SECRET CHEST</h2>
+
+        <p id="treasureText">
+
+            Congratulations!
+
+            You've completed Freshers Quest '26'.
+
+            Welcome to Fatima Mata National College!
+
+        </p>
+
+        <button id="claimBtn">
+            CLAIM REWARD
+        </button>
+
+    </div>
+
+</section>
+
+<section id="certificateScreen" class="screen hidden">
+
+    <div class="dialogBox certificate" id="certificateCard">
+
+        <h1>🏆 OFFICIAL FRESHER</h1>
+
+        <p>This certificate is proudly awarded to</p>
+
+        <h2 id="certificateName">PLAYER</h2>
+
+        <p>For successfully completing</p>
+
+        <h3>FRESHERS QUEST '26'</h3>
+
+        <p>Fatima Mata National College</p>
+
+        <br>
+
+        <button id="creditsBtn">
+            🎬 END CREDITS
+        </button>
+
+    </div>
+
+</section>
+
+<section id="creditsScreen" class="screen hidden">
+
+    <div class="dialogBox">
+
+        <h1>🎉 THANK YOU!</h1>
+
+        <h2>Freshers Quest '26'</h2>
+
+        <p>Developed by</p>
+
+        <h3>Aadil Nazar</h3>
+        
+        <p class="batchText">
+            Second Year Bcom Computer Application Batch
+        </p>
+
+        <p>With assistance from chatgpt (openAi)</p>
+
+        <br>
+
+        <p>
+            Welcome to
+            <br>
+            Fatima Mata National College
+        </p>
+
+        <br>
+
+        <p>
+            We wish you a wonderful college journey!
+        </p>
+
+        <button id="exitBtn">
+            EXIT
+        </button>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+body{
+
+    font-family:'VT323', monospace;
+
+    background:#0d1117;
+
+    color:#ffffff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+}
+
+/* ========================= */
+/* GLOBAL */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'VT323', monospace;
+    background:#0d1117;
+    color:#ffffff;
+    /* This allows natural vertical scrolling without hidden issues */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ========================= */
+/* SCREEN */
+/* ========================= */
+
+.screen {
+    width: 100%; /* Changed from 100vw to prevent horizontal scroll buggy pushes */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Change from center to flex-start so content naturally flows downward */
+    justify-content: flex-start; 
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px; /* Gives nice breathing room at the top and bottom */
+    box-sizing: border-box;
+}
+
+
+.hidden{
+
+    display:none;
+
+}
+
+h1{
+
+    font-family:'Press Start 2P', cursive;
+
+    font-size:26px;
+
+    line-height:1.6;
+
+    color:#00ff99;
+
+    text-shadow:
+    0 0 10px #00ff99;
+
+}
+
+h2{
+
+    margin:20px 0;
+
+}
+
+.bigText{
+
+    font-size:32px;
+
+    margin:30px 0;
+
+}
+
+/* ========================= */
+/* BUTTON */
+/* ========================= */
+
+button{
+
+    font-family:'Press Start 2P', cursive;
+
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    background:#00ff99;
+
+    color:#000;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ========================= */
+/* INPUT */
+/* ========================= */
+
+input{
+
+    width:280px;
+
+    padding:12px;
+
+    font-size:22px;
+
+    text-align:center;
+
+    border-radius:8px;
+
+    border:2px solid #00ff99;
+
+    outline:none;
+
+}
+/* ========================= */
+/* LOADING BAR */
+/* ========================= */
+
+.loadingBar{
+
+    width:320px;
+    height:24px;
+
+    background:#222;
+
+    border:2px solid #00ff99;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    margin:20px 0;
+
+}
+
+#progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:#00ff99;
+
+    transition:.2s;
+
+}
+
+/* ========================= */
+/* DIALOGUE */
+/* ========================= */
+
+.dialogBox{
+
+    width:90%;
+    max-width:700px;
+
+    background:#161b22;
+
+    border:3px solid #00ff99;
+
+    border-radius:12px;
+
+    padding:25px;
+
+    box-shadow:0 0 20px rgba(0,255,153,.3);
+
+}
+
+.speaker{
+
+    color:#00ff99;
+
+    font-family:'Press Start 2P', cursive;
+
+    margin-bottom:20px;
+
+}
+
+#dialogueText{
+
+    font-size:28px;
+
+    min-height:120px;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+
+}
+
+/* ========================= */
+/* HUD */
+/* ========================= */
+
+.hud{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin-bottom:25px;
+
+}
+
+.playerName{
+
+    font-size:26px;
+
+    margin-bottom:12px;
+
+}
+
+#levelText{
+
+    font-size:24px;
+
+    color:gold;
+
+    margin-bottom:12px;
+
+}
+
+.badge{
+
+    margin-top:15px;
+
+    color:#00ff99;
+
+    font-size:22px;
+
+}
+
+/* ========================= */
+/* XP BAR */
+/* ========================= */
+
+.xpContainer{
+
+    width:100%;
+
+}
+
+.xpLabel{
+
+    margin-bottom:6px;
+
+}
+
+.xpBar{
+
+    width:100%;
+
+    height:22px;
+}
+
+/* ========================= */
+/* CAMPUS MAP */
+/* ========================= */
+
+
+.campusMap{
+
+    width:100%;
+    max-width:900px;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+    margin:30px auto;
+
+}
+
+.mapPlace{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.place{
+
+    width:180px;
+
+    min-height:120px;
+
+    background:#1b2631;
+
+    color:#ffffff;
+
+    border:2px solid #00ff99;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    transition:0.3s;
+
+}
+
+.place:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 0 15px #00ff99;
+
+}
+
+.place span{
+
+    line-height:1.6;
+
+}
+
+.status{
+
+    display:block;
+
+    margin-top:8px;
+
+    color:#00ff99;
+
+    font-size:16px;
+
+}
+
+/* ========================= */
+/* PLAYER */
+/* ========================= */
+
+.mapPlayer{
+
+    grid-column:1 / span 2;
+
+    text-align:center;
+
+    font-size:60px;
+
+    animation:bounce 1s infinite;
+
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+/* ========================= */
+/* SECRET CHEST */
+/* ========================= */
+
+#chestBtn{
+
+    margin-top:30px;
+
+    background:#ffcc00;
+
+    color:#000;
+
+}
+
+#chestBtn:hover{
+
+    box-shadow: 0 0 20px #ffcc00;
+
+}
+
+/* ========================= */
+/* CERTIFICATE */
+/* ========================= */
+
+
+.certificate{
+
+    background:#fff8dc;
+
+    color:#222;
+
+    border:6px double gold;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    max-width:700px;
+
+    text-align:center;
+
+}
+
+.certificate h1{
+
+    color:#d4af37;
+
+    text-shadow:none;
+
+    margin-bottom:20px;
+
+}
+
+.certificate h2{
+
+    font-size:42px;
+
+    color:#0066cc;
+
+    margin:25px 0;
+
+}
+
+.certificate h3{
+
+    color:#444;
+
+    margin:20px 0;
+
+}
+
+.certificate p{
+
+    font-size:24px;
+
+    line-height:1.6;
+
+}
+
+#finishBtn{
+
+    margin-top:30px;
+
+    background:#00cc66;
+
+}
+
+/* ========================= */
+/* LEVEL UP EFFECT */
+/* ========================= */
+
+.levelEffect{
+
+    animation:levelFlash .8s infinite alternate;
+
+}
+
+@keyframes levelFlash{
+
+    from{
+
+        color:#ffffff;
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        color:gold;
+
+        transform:scale(1.15);
+
+    }
+
+}
+
+/* ========================= */
+/* SCREEN FADE */
+/* ========================= */
+
+.screen{
+
+    animation:fadeIn .4s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:18px;
+
+    }
+
+    .bigText{
+
+        font-size:22px;
+
+    }
+
+    .campusMap{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .mapPlayer{
+
+        grid-column:auto;
+
+        font-size:48px;
+
+    }
+
+    .place{
+
+        width:100%;
+
+    }
+
+    .dialogBox{
+
+        width:95%;
+
+        padding:18px;
+
+    }
+
+    #dialogueText{
+
+        font-size:22px;
+
+    }
+
+    .certificate h2{
+
+        font-size:30px;
+
+    }
+
+}
+.batchText {
+    font-size: 20px;
+    color: #00ff99;
+    margin: 5px 0 20px 0;
+    text-transform: uppercase;
+}
+
